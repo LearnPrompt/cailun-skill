@@ -1,0 +1,24 @@
+{
+  "name": "cailun",
+  "owner": {
+    "name": "LearnPrompt",
+    "url": "https://github.com/LearnPrompt"
+  },
+  "metadata": {
+    "description": "Marketplace hosting the Cailun paper-making plugin."
+  },
+  "plugins": [
+    {
+      "name": "cailun",
+      "description": "蔡伦 | Cailun — 对话造纸:把对话里的结论3秒排成一页纸。零依赖零外链零JS单文件HTML,断网双端可开。三种纸:章纸(长文)/方纸(3:4卡片)/对纸(双栏对比)。字是真的(只抄录对话不编内容),版是定的(不给选择恐惧留余地)。",
+      "version": "1.0.0",
+      "author": {
+        "name": "LearnPrompt",
+        "url": "https://github.com/LearnPrompt"
+      },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/LearnPrompt/cailun-skill"
+    }
+  ]
+}

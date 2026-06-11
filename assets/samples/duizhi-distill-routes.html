@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博主蒸馏的两条路线</title>
+<style>
+  :root {
+    --paper: #f8f6f1;
+    --ink: #1c1c1c;
+    --ink-soft: #5a5650;
+    --cinnabar: #b4533a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 56px 24px 72px; }
+  h1 { font-size: 1.7rem; text-align: center; margin-bottom: 40px; }
+  .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 560px) { .duel { grid-template-columns: 1fr; } }
+  .col { background: #fffdf8; border: 1px solid #e3ddd0; }
+  .col header { padding: 14px 20px; font-weight: 600; color: #fffdf8; }
+  .col:first-child header { background: var(--ink); }
+  .col:last-child header { background: var(--cinnabar); }
+  .col ul { padding: 18px 20px 18px 2.4em; }
+  .col li { margin: 10px 0; }
+  .verdict { margin-top: 28px; background: #efece4; border-left: 3px solid var(--cinnabar); padding: 16px 20px; }
+  strong { color: var(--cinnabar); font-weight: 600; }
+  footer { text-align: center; color: var(--ink-soft); font-size: 0.8rem; margin-top: 48px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>博主蒸馏的两条路线</h1>
+  <div class="duel">
+    <div class="col"><header>API 采集式</header><ul>
+      <li>自动采集,省手工</li>
+      <li>付费 API,按量计费</li>
+      <li>覆盖接入的平台</li>
+      <li>合规依赖采集方条款</li>
+    </ul></div>
+    <div class="col"><header>零API 喂料式(庖丁)</header><ul>
+      <li>料由你喂,十分钟复制</li>
+      <li>零 Key、零成本</li>
+      <li>料能贴进来的平台都行</li>
+      <li>只研究你提供的公开内容</li>
+    </ul></div>
+  </div>
+  <div class="verdict"><strong>结论:</strong>自动化的便利和零成本的干净,各选一边——庖丁选了后者。</div>
+  <footer>博主蒸馏的两条路线 · 2026-06-12</footer>
+</main>
+</body>
+</html>
