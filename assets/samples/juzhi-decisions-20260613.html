@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对话决定单 · 2026-06-13</title>
+<style>
+  :root {
+    --paper: #f8f6f1;
+    --ink: #1c1c1c;
+    --ink-soft: #5a5650;
+    --cinnabar: #b4533a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    display: flex; justify-content: center; padding: 48px 16px 64px;
+  }
+  .receipt {
+    position: relative; width: 320px;
+    background: #fffdf8; border: 1px solid #e3ddd0; border-top: none;
+    box-shadow: 0 1px 3px rgba(28,28,28,0.08);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    font-size: 0.8rem; line-height: 1.7; padding: 24px 18px 28px;
+  }
+  .receipt::before { /* 锯齿裁切边 */
+    content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px;
+    background:
+      linear-gradient(135deg, transparent 50%, #fffdf8 50%),
+      linear-gradient(225deg, transparent 50%, #fffdf8 50%);
+    background-size: 12px 8px; background-repeat: repeat-x;
+  }
+  .receipt header { text-align: center; }
+  .receipt h1 { font-size: 1rem; letter-spacing: 0.5em; text-indent: 0.5em; }
+  .meta { color: var(--ink-soft); font-size: 0.72rem; margin-top: 4px; }
+  hr { border: none; border-top: 1px dashed #c9c2b4; margin: 14px 0; }
+  .items { list-style: none; }
+  .items li { display: flex; gap: 8px; margin: 10px 0; align-items: baseline; }
+  .items .no { color: var(--cinnabar); }
+  .items .what { flex: 1; }
+  .items .qty { color: var(--ink-soft); white-space: nowrap; }
+  .total { display: flex; justify-content: space-between; font-weight: 700; }
+  .stamp {
+    position: absolute; right: 14px; bottom: 40px;
+    border: 2px solid var(--cinnabar); color: var(--cinnabar);
+    padding: 3px 8px; font-weight: 700; letter-spacing: 0.4em; text-indent: 0.4em;
+    transform: rotate(-8deg); opacity: 0.85;
+  }
+  .datestamp { text-align: center; color: var(--ink-soft); font-size: 0.72rem; margin-top: 18px; }
+</style>
+</head>
+<body>
+<!-- 字体降级如实说明:等宽栈只管编号与量位的纵向对齐;中文在等宽栈里会退回系统黑体,中西混排正常,不影响版式。 -->
+<div class="receipt">
+  <header>
+    <h1>对话决定单</h1>
+    <p class="meta">NO.20260613-01 · 全家桶夜谈</p>
+  </header>
+  <hr>
+  <ul class="items">
+    <li><span class="no">01</span><span class="what">蔡伦新增招纸/流纸/据纸</span><span class="qty">P0</span></li>
+    <li><span class="no">02</span><span class="what">署名条单行排版修复</span><span class="qty">P1</span></li>
+    <li><span class="no">03</span><span class="what">skillrush-town 补 LICENSE</span><span class="qty">P1</span></li>
+  </ul>
+  <hr>
+  <p class="total"><span>共 3 项</span><span>P0×1 P1×2</span></p>
+  <hr>
+  <p class="datestamp">2026-06-13 打单 · 字出此对话</p>
+  <div class="stamp">印讫</div>
+</div>
+</body>
+</html>

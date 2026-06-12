@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纸是静的</title>
+<style>
+  :root {
+    --paper: #f8f6f1;
+    --ink: #1c1c1c;
+    --ink-soft: #5a5650;
+    --cinnabar: #b4533a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  .ink-flow { display: block; width: 100%; height: clamp(180px, 30vh, 300px); }
+  main {
+    flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 24px 24px 48px; text-align: center;
+  }
+  blockquote { max-width: 36ch; font-size: 1.35rem; line-height: 2.2; letter-spacing: 0.12em; }
+  .attribution { margin-top: 32px; color: var(--ink-soft); font-size: 0.9rem; letter-spacing: 0.2em; }
+  .attribution::before { content: "—— "; color: var(--cinnabar); }
+  footer { text-align: center; color: var(--ink-soft); font-size: 0.8rem; padding: 0 24px 32px; }
+</style>
+</head>
+<body>
+<!-- 墨流唯一性:每造一张换一个 seed(任意整数)——feTurbulence 的 seed 决定扭曲形状,seed 一换,这道墨流就是世上唯一的一道。本张 seed=20260613。凝固在纸上的墨流,断网十年可开。 -->
+<svg class="ink-flow" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+  <filter id="flow" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="turbulence" baseFrequency="0.004 0.014" numOctaves="2" seed="20260613" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="160" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g filter="url(#flow)" fill="none" stroke="#1c1c1c">
+    <path d="M-60 60 C 240 20, 560 110, 1260 50" stroke-width="5" opacity="0.14"/>
+    <path d="M-60 100 C 300 60, 620 150, 1260 90" stroke-width="3" opacity="0.11"/>
+    <path d="M-60 140 C 260 110, 700 190, 1260 130" stroke-width="6" opacity="0.09"/>
+    <path d="M-60 120 C 280 90, 600 170, 1260 110" stroke="#b4533a" stroke-width="2.5" opacity="0.18"/>
+    <path d="M-60 180 C 320 150, 640 230, 1260 170" stroke-width="2.5" opacity="0.13"/>
+    <path d="M-60 220 C 340 190, 680 260, 1260 210" stroke-width="4" opacity="0.08"/>
+  </g>
+</svg>
+<main>
+  <blockquote>纸是静的——零外链、零JS、零构建,单文件,断网十年也打得开</blockquote>
+  <p class="attribution">蔡伦造纸三律</p>
+</main>
+<footer>纸是静的 · 2026-06-13</footer>
+</body>
+</html>

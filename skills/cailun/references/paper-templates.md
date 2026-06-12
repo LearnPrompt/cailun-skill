@@ -1,9 +1,20 @@
-# 三种纸的模板
+# 六种纸的模板
 
 > 生成时:替换 `{{}}` 占位,删掉用不到的节,**不得增删样式规则**。
-> 共同铁律:零外链、零JS、宣纸白/墨/朱砂三色、系统字体栈。
+> 共同铁律:零外链、零JS、宣纸白/墨/朱砂三色(唯一材质豁免见招纸)、系统字体栈。
 
-## 共用样式头(三种纸都以此开头)
+## 纸张选型表
+
+| 纸 | 内容形状 | 幅面 |
+|---|---|---|
+| **章纸** | 长文/分析/方法论 | 单栏长页,65ch 行宽 |
+| **方纸** | 单结论/金句/清单 | 3:4 竖版卡 |
+| **对纸** | 方案对比/前后对照 | 双栏横排 |
+| **招纸** | 态度宣言/口号/方法论金句 | 16:9 横版海报(默认横版,为截图发圈) |
+| **流纸** | 引文/书摘/诗句/纪念性内容 | 单栏居中,顶部一道静态墨流纹 |
+| **据纸** | 对话里的决定/承诺/待办 | 320px 窄长竖条收据 |
+
+## 共用样式头(六种纸都以此开头)
 
 ```html
 <!DOCTYPE html>
@@ -127,6 +138,182 @@
   <div class="verdict"><strong>结论:</strong>{{一句话裁决,来自对话,不得新编}}</div>
   <footer>{{对比主题}} · {{日期}}</footer>
 </main>
+</body>
+</html>
+```
+
+## 招纸(态度宣言/口号/方法论金句,16:9 横版海报)
+
+豆绿→米白的低饱和同明度单向渐变底,是**唯一的材质豁免**:同色系两色、低饱和、单向,当材质用,不当装饰用;豆绿底色不计入三色限。磨砂颗粒用内联 SVG feTurbulence,opacity 锁在 0.04–0.08。
+
+在共用样式 `<style>` 内追加:
+
+```css
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 24px; }
+  .poster {
+    position: relative; width: min(960px, 94vw); aspect-ratio: 16 / 9;
+    background: linear-gradient(165deg, #aab89a 0%, #f0ecdf 100%); /* 材质豁免:同色系·低饱和·单向 */
+    border: 1px solid #e3ddd0; box-shadow: 0 1px 3px rgba(28,28,28,0.08);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.06; }
+  .slogan { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 48px 64px 0; }
+  h1 {
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    font-weight: 900; font-size: clamp(2.4rem, 7vw, 3.6rem);
+    line-height: 1.3; letter-spacing: 0.06em;
+  }
+  .sub {
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: clamp(1rem, 2.6vw, 1.3rem); color: var(--ink-soft);
+    margin-top: 16px; letter-spacing: 0.1em;
+  }
+  .seal {
+    position: absolute; top: 48px; right: 56px;
+    border: 2px solid var(--cinnabar); color: var(--cinnabar);
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.15em;
+    padding: 6px 10px; transform: rotate(-4deg);
+  }
+  .notes {
+    position: relative; padding: 0 64px 40px;
+    columns: 3; column-gap: 32px; column-rule: 1px solid rgba(28,28,28,0.12);
+    font-size: 0.75rem; line-height: 1.8; color: var(--ink-soft);
+  }
+  .notes p { break-inside: avoid; margin-bottom: 10px; }
+  @media (max-width: 560px) {
+    .poster { aspect-ratio: auto; }
+    .slogan { padding: 40px 28px 0; }
+    .notes { columns: 1; padding: 20px 28px 32px; }
+    .seal { top: 24px; right: 24px; }
+  }
+```
+
+```html
+<body>
+<!-- 字体降级如实说明:主标语走宋体栈——macOS/iOS 用 Songti SC;Windows 退到 SimSun(SimSun 无 900 字重,浏览器合成加粗,笔画略糊);Android 普遍无衬线中文,退到系统黑体——版式不破,只是少一分金石气。 -->
+<div class="poster">
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="100%" height="100%" filter="url(#grain)"/>
+  </svg>
+  <div class="slogan">
+    <h1>{{主标语,一句,≤16字}}</h1>
+    <p class="sub">{{副标语,一句,可省}}</p>
+  </div>
+  <div class="seal">{{落款,2-4字}}</div>
+  <div class="notes">
+    {{2-4 条小字注解,每条一个 <p>}}
+  </div>
+</div>
+</body>
+</html>
+```
+
+## 流纸(引文/书摘/诗句/纪念性内容,墨流纹)
+
+静态墨流(suminagashi):feTurbulence + feDisplacementMap 把几道墨线扭成大理石纹,**只压页面上 1/3**,文字区严格留白。纹理只做低对比背景,不承载任何信息(跨浏览器渲染有差异,信息上纹理就丢了)。
+
+在共用样式 `<style>` 内追加:
+
+```css
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  .ink-flow { display: block; width: 100%; height: clamp(180px, 30vh, 300px); }
+  main {
+    flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 24px 24px 48px; text-align: center;
+  }
+  blockquote { max-width: 36ch; font-size: 1.35rem; line-height: 2.2; letter-spacing: 0.12em; }
+  .attribution { margin-top: 32px; color: var(--ink-soft); font-size: 0.9rem; letter-spacing: 0.2em; }
+  .attribution::before { content: "—— "; color: var(--cinnabar); }
+  footer { text-align: center; color: var(--ink-soft); font-size: 0.8rem; padding: 0 24px 32px; }
+```
+
+```html
+<body>
+<!-- 墨流唯一性:每造一张换一个 seed(任意整数)——feTurbulence 的 seed 决定扭曲形状,seed 一换,这道墨流就是世上唯一的一道。凝固在纸上的墨流,断网十年可开。 -->
+<svg class="ink-flow" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+  <filter id="flow" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="turbulence" baseFrequency="0.004 0.014" numOctaves="2" seed="{{seed,每张必换}}" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="160" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g filter="url(#flow)" fill="none" stroke="#1c1c1c">
+    <path d="M-60 60 C 240 20, 560 110, 1260 50" stroke-width="5" opacity="0.14"/>
+    <path d="M-60 100 C 300 60, 620 150, 1260 90" stroke-width="3" opacity="0.11"/>
+    <path d="M-60 140 C 260 110, 700 190, 1260 130" stroke-width="6" opacity="0.09"/>
+    <path d="M-60 120 C 280 90, 600 170, 1260 110" stroke="#b4533a" stroke-width="2.5" opacity="0.18"/>
+    <path d="M-60 180 C 320 150, 640 230, 1260 170" stroke-width="2.5" opacity="0.13"/>
+    <path d="M-60 220 C 340 190, 680 260, 1260 210" stroke-width="4" opacity="0.08"/>
+  </g>
+</svg>
+<main>
+  <blockquote>{{引文正文,≤60字,抄录不改一字}}</blockquote>
+  <p class="attribution">{{出处/落款}}</p>
+</main>
+<footer>{{标题}} · {{日期}}</footer>
+</body>
+</html>
+```
+
+## 据纸(对话里的决定/承诺/待办,窄长收据)
+
+把对话里已定的事打成一张"收据":等宽字体、虚线分隔、顶部锯齿裁切边、底部朱砂"印讫"章。金额位放"权重/工时/优先级"之类的量。
+
+在共用样式 `<style>` 内追加:
+
+```css
+  body { display: flex; justify-content: center; padding: 48px 16px 64px; }
+  .receipt {
+    position: relative; width: 320px;
+    background: #fffdf8; border: 1px solid #e3ddd0; border-top: none;
+    box-shadow: 0 1px 3px rgba(28,28,28,0.08);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    font-size: 0.8rem; line-height: 1.7; padding: 24px 18px 28px;
+  }
+  .receipt::before { /* 锯齿裁切边 */
+    content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px;
+    background:
+      linear-gradient(135deg, transparent 50%, #fffdf8 50%),
+      linear-gradient(225deg, transparent 50%, #fffdf8 50%);
+    background-size: 12px 8px; background-repeat: repeat-x;
+  }
+  .receipt header { text-align: center; }
+  .receipt h1 { font-size: 1rem; letter-spacing: 0.5em; text-indent: 0.5em; }
+  .meta { color: var(--ink-soft); font-size: 0.72rem; margin-top: 4px; }
+  hr { border: none; border-top: 1px dashed #c9c2b4; margin: 14px 0; }
+  .items { list-style: none; }
+  .items li { display: flex; gap: 8px; margin: 10px 0; align-items: baseline; }
+  .items .no { color: var(--cinnabar); }
+  .items .what { flex: 1; }
+  .items .qty { color: var(--ink-soft); white-space: nowrap; }
+  .total { display: flex; justify-content: space-between; font-weight: 700; }
+  .stamp {
+    position: absolute; right: 14px; bottom: 40px;
+    border: 2px solid var(--cinnabar); color: var(--cinnabar);
+    padding: 3px 8px; font-weight: 700; letter-spacing: 0.4em; text-indent: 0.4em;
+    transform: rotate(-8deg); opacity: 0.85;
+  }
+  .datestamp { text-align: center; color: var(--ink-soft); font-size: 0.72rem; margin-top: 18px; }
+```
+
+```html
+<body>
+<!-- 字体降级如实说明:等宽栈只管编号与量位的纵向对齐;中文在等宽栈里会退回系统黑体,中西混排正常,不影响版式。 -->
+<div class="receipt">
+  <header>
+    <h1>{{单据标题,如 对话决定单}}</h1>
+    <p class="meta">NO.{{编号,如 日期-序号}} · {{来源,如 某场对话}}</p>
+  </header>
+  <hr>
+  <ul class="items">
+    <li><span class="no">{{01}}</span><span class="what">{{事项,抄录}}</span><span class="qty">{{量位:权重/工时/优先级,可省}}</span></li>
+  </ul>
+  <hr>
+  <p class="total"><span>共 {{N}} 项</span><span>{{合计量,可省}}</span></p>
+  <hr>
+  <p class="datestamp">{{日期}} 打单 · 字出此对话</p>
+  <div class="stamp">印讫</div>
+</div>
 </body>
 </html>
 ```
