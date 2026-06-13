@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>签纸 · 留存一刻 · 2026-06-13</title>
+<style>
+  :root {
+    --paper: #f8f6f1;
+    --ink: #1c1c1c;
+    --ink-soft: #5a5650;
+    --cinnabar: #b4533a;
+    /* 签纸绫色豁免:此张穿「黛」——色带与印用,不铺满,出处见模板 */
+    --ling: #4a4266;        /* 黛 · 中国色/《色谱》 */
+    --ling-soft: #6b6485;   /* 黛的浅调,仅用于细线 */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", "PingFang SC", serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 56px 16px 72px;
+  }
+  .mark {
+    position: relative; width: 240px; min-height: 660px;
+    background: #fdfbf6;
+    border: 1px solid #e3ddd0;
+    box-shadow: 0 1px 1px rgba(28,28,28,0.04), 0 8px 24px rgba(28,28,28,0.06);
+    padding: 56px 26px 40px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  /* 绫边:左侧一道传统色竖带，书签的「绫面」 */
+  .mark::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+    background: var(--ling);
+  }
+  /* 系绳孔 + 流苏穗：纯 SVG，零外链 */
+  .tassel { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); }
+  .kicker {
+    color: var(--ling); font-size: 0.72rem; letter-spacing: 0.5em;
+    text-indent: 0.5em; margin-top: 8px; writing-mode: initial;
+  }
+  .hairline { width: 28px; height: 2px; background: var(--cinnabar); margin: 18px 0 30px; }
+  /* 竖排金句：书签的脊梁 */
+  .verse {
+    writing-mode: vertical-rl; text-orientation: upright;
+    font-size: 1.5rem; line-height: 2.1; letter-spacing: 0.28em;
+    margin: 4px 0 28px; white-space: nowrap;
+    font-weight: 500;
+  }
+  .verse em { font-style: normal; color: var(--cinnabar); }
+  .source {
+    color: var(--ink-soft); font-size: 0.82rem; letter-spacing: 0.18em;
+    text-align: center; margin-bottom: 6px;
+  }
+  .source::before { content: "—— "; color: var(--cinnabar); }
+  .spacer { flex: 1; }
+  .foot {
+    width: 100%; border-top: 1px dashed #d8d2c6; padding-top: 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: var(--ink-soft); font-size: 0.7rem; letter-spacing: 0.1em;
+  }
+  .no { letter-spacing: 0.2em; }
+  /* 收藏印：传统色描边的方印，盖「藏」 */
+  .seal {
+    width: 46px; height: 46px; border: 2px solid var(--ling);
+    color: var(--ling); display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: 700;
+    transform: rotate(-6deg); margin: 4px 0 2px;
+    box-shadow: inset 0 0 0 1px #fdfbf6;
+  }
+</style>
+</head>
+<body>
+<!-- 字体降级如实说明:走宋/楷衬线栈——macOS/iOS 用 Songti SC;Windows 退 SimSun;Android 普遍无衬线中文退系统黑体,书卷气少一分,版式不破。竖排金句用 writing-mode,横屏窄屏均不横滚。 -->
+<div class="mark">
+  <svg class="tassel" width="240" height="56" viewBox="0 0 240 56" aria-hidden="true">
+    <!-- 系绳孔 -->
+    <circle cx="120" cy="14" r="5.5" fill="none" stroke="#4a4266" stroke-width="2"/>
+    <circle cx="120" cy="14" r="5.5" fill="#fdfbf6"/>
+    <circle cx="120" cy="14" r="5.5" fill="none" stroke="#4a4266" stroke-width="2"/>
+    <!-- 穗线 -->
+    <path d="M120 20 C 118 30, 122 38, 120 50" fill="none" stroke="#b4533a" stroke-width="1.4" opacity="0.8"/>
+    <path d="M120 20 C 124 30, 118 40, 124 50" fill="none" stroke="#b4533a" stroke-width="1.1" opacity="0.55"/>
+    <path d="M120 20 C 116 30, 120 42, 116 50" fill="none" stroke="#b4533a" stroke-width="1.1" opacity="0.55"/>
+  </svg>
+  <div class="kicker">留存一刻</div>
+  <div class="hairline"></div>
+  <div class="verse">埋在聊天记录里<em>就死了</em></div>
+  <p class="source">卡尔·夜谈</p>
+  <div class="spacer"></div>
+  <div class="seal">藏</div>
+  <div class="foot">
+    <span class="no">NO. 20260613 · 签</span>
+    <span>2026-06-13 收存 · 字出此对话</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# 六种纸的模板
+# 七种纸的模板
 
 > 生成时:替换 `{{}}` 占位,删掉用不到的节,**不得增删样式规则**。
 > 共同铁律:零外链、零JS、宣纸白/墨/朱砂三色(唯一材质豁免见招纸)、系统字体栈。
@@ -13,8 +13,9 @@
 | **招纸** | 态度宣言/口号/方法论金句 | 16:9 横版海报(默认横版,为截图发圈) |
 | **流纸** | 引文/书摘/诗句/纪念性内容 | 单栏居中,顶部一道静态墨流纹 |
 | **据纸** | 对话里的决定/承诺/待办 | 320px 窄长竖条收据 |
+| **签纸** | 想存起来的一句话/一刻/书摘 | 240px 窄长书签,绫边·系绳穗·竖排金句·藏印 |
 
-## 共用样式头(六种纸都以此开头)
+## 共用样式头(七种纸都以此开头)
 
 ```html
 <!DOCTYPE html>
@@ -323,6 +324,99 @@
   <hr>
   <p class="datestamp">{{日期}} 打单 · 字出此对话</p>
   <div class="stamp">印讫</div>
+</div>
+</body>
+</html>
+```
+
+## 签纸(想存起来的一句话/一刻,窄长书签)
+
+据纸打"已定的事",签纸藏"想留的话"。把对话里一句值得收藏的话做成一枚**书签**:240px 窄长竖条,左侧一道传统色绫边,顶部系绳孔 + 朱砂流苏穗,竖排金句作脊梁,底部一枚"藏"印 + 收存日。要的是**留存一刻的仪式感**——不是功能性的打单,是把这一刻封进一枚可收藏的物件。
+
+**绫色豁免(写死,签纸专属,类比招纸材质豁免):** 绫边竖带与"藏"印可用**一件**有出处的中国传统色,**只染边与印,绝不铺满底**——纸底仍是宣纸白,正文仍是墨色,传统色不进文字区,故全纸可读性不破、三色限不破(绫色只算"边饰",如同朱砂)。五件绫色写死,按金句气质选、不给用户点菜;色值出处为「中国色 / 中国传统色」公认色谱(源自《色谱》中科院科技情报编委会名词室,科学出版社,1957):
+
+| 绫色 | hex | 何时穿(按金句气质) |
+|---|---|---|
+| **黛**(默认) | `#4a4266` | 沉静、夜谈、私藏的一句话——大多数情况 |
+| **绛紫** | `#8c4356` | 深情、决心、郑重其事要记一辈子的话 |
+| **赭石** | `#845a33` | 朴拙、土气的真理、师傅说的老话 |
+| **缃色** | `#a8862c` | 明亮、得意、值得高兴的一刻(原 `#f0c239` 过亮,绫边压暗到此值保对比) |
+| **月白** | `#7fa6b0` | 清淡、释然、放下的一句(原 `#d6ecf0` 太浅,绫边压到此值才显形) |
+
+选色规则:默认**黛**;拿不准就黛。五件之外不许发明新绫色。模板里只需替换 `--ling` 与系绳穗 SVG 里的 `stroke` 描边色(绫边色)即可换装。
+
+在共用样式 `<style>` 内追加(注意:签纸主体走**宋/楷衬线栈**,书签是"书"的物件,衬线才有书卷气——这是签纸唯一改字体栈的纸):
+
+```css
+  body {
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", "PingFang SC", serif;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 56px 16px 72px;
+  }
+  .mark {
+    position: relative; width: 240px; min-height: 660px;
+    background: #fdfbf6; border: 1px solid #e3ddd0;
+    box-shadow: 0 1px 1px rgba(28,28,28,0.04), 0 8px 24px rgba(28,28,28,0.06); /* ring/whisper,无硬投影 */
+    padding: 56px 26px 40px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .mark::before { /* 绫边:左侧传统色竖带,只染边不铺底 */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px;
+    background: var(--ling);
+  }
+  .tassel { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); }
+  .kicker { color: var(--ling); font-size: 0.72rem; letter-spacing: 0.5em; text-indent: 0.5em; margin-top: 8px; }
+  .hairline { width: 28px; height: 2px; background: var(--cinnabar); margin: 18px 0 30px; }
+  .verse { /* 竖排金句:书签的脊梁 */
+    writing-mode: vertical-rl; text-orientation: upright;
+    font-size: 1.5rem; line-height: 2.1; letter-spacing: 0.28em;
+    margin: 4px 0 28px; white-space: nowrap; font-weight: 500;
+  }
+  .verse em { font-style: normal; color: var(--cinnabar); }
+  .source { color: var(--ink-soft); font-size: 0.82rem; letter-spacing: 0.18em; text-align: center; margin-bottom: 6px; }
+  .source::before { content: "—— "; color: var(--cinnabar); }
+  .spacer { flex: 1; }
+  .foot {
+    width: 100%; border-top: 1px dashed #d8d2c6; padding-top: 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: var(--ink-soft); font-size: 0.7rem; letter-spacing: 0.1em;
+  }
+  .no { letter-spacing: 0.2em; }
+  .seal { /* 收藏印:传统色描边方印,盖「藏」 */
+    width: 46px; height: 46px; border: 2px solid var(--ling); color: var(--ling);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: 700; transform: rotate(-6deg);
+    margin: 4px 0 2px; box-shadow: inset 0 0 0 1px #fdfbf6;
+  }
+```
+
+并在 `:root` 内追加当前绫色(替换为上表选定的一件):
+
+```css
+  --ling: #4a4266;   /* 黛 · 中国色/《色谱》——换装只改此值 + 下方系绳穗 stroke */
+```
+
+```html
+<!-- 字体降级如实说明:走宋/楷衬线栈——macOS/iOS 用 Songti SC;Windows 退 SimSun;Android 普遍无衬线中文退系统黑体,书卷气少一分,版式不破。竖排金句用 writing-mode,横屏窄屏均不横滚。 -->
+<div class="mark">
+  <svg class="tassel" width="240" height="56" viewBox="0 0 240 56" aria-hidden="true">
+    <circle cx="120" cy="14" r="5.5" fill="none" stroke="{{绫色,如 #4a4266}}" stroke-width="2"/>
+    <circle cx="120" cy="14" r="5.5" fill="#fdfbf6"/>
+    <circle cx="120" cy="14" r="5.5" fill="none" stroke="{{绫色,如 #4a4266}}" stroke-width="2"/>
+    <path d="M120 20 C 118 30, 122 38, 120 50" fill="none" stroke="#b4533a" stroke-width="1.4" opacity="0.8"/>
+    <path d="M120 20 C 124 30, 118 40, 124 50" fill="none" stroke="#b4533a" stroke-width="1.1" opacity="0.55"/>
+    <path d="M120 20 C 116 30, 120 42, 116 50" fill="none" stroke="#b4533a" stroke-width="1.1" opacity="0.55"/>
+  </svg>
+  <div class="kicker">{{眉题,如 留存一刻}}</div>
+  <div class="hairline"></div>
+  <div class="verse">{{金句,一句,≤14字;要强调的一段裹 <em></em> 染朱砂}}</div>
+  <p class="source">{{出处/落款,可省}}</p>
+  <div class="spacer"></div>
+  <div class="seal">藏</div>
+  <div class="foot">
+    <span class="no">NO. {{编号,如 日期}} · 签</span>
+    <span>{{日期}} 收存 · 字出此对话</span>
+  </div>
 </div>
 </body>
 </html>
