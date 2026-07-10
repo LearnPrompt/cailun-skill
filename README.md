@@ -85,6 +85,33 @@ npx skills add LearnPrompt/cailun-skill -g
 - "出一页 A/B 对比"
 - "太长了,帮我排个版发给同事"
 
+## 落款
+
+想让每张纸带上你的名号和印章?写一个配置文件就行:
+
+```bash
+mkdir -p ~/.config/cailun
+cat > ~/.config/cailun/luokuan.md <<'EOF'
+---
+minghao: 卡尔的AI沃茨          # 名号,必填
+yinwen: 沃茨                   # 印文,可选,缺省取名号末二字
+xiaozi: 公众号「卡尔的AI沃茨」  # 小字,可选,如公众号名
+---
+EOF
+```
+
+之后每张纸都会在对应锚位自动钤印:一行小字(名号 + 日期)加一枚纯 SVG 文字印(默认白文——朱砂底纸色字,依然零外链零 JS)。七种纸各有落款位:方纸在卡片右下角内,签纸在穗上方竖排,据纸只加小字不加第二枚印……详见 [luokuan.md](skills/cailun/references/luokuan.md)。
+
+不配置就完全不落款——蔡伦不会问你要名号,更不会替你编一个。
+
+## 导出 PNG
+
+要发朋友圈/群聊,一条命令把纸导成 PNG(自动探测本机 Chrome 与纸型尺寸):
+
+```bash
+bash tools/export-png.sh 纸-结论-20260711.html
+```
+
 ## 造纸三律
 
 1. **纸是静的**:零外链、零 CDN、零 JS、零构建——单文件,断网双端可开;
@@ -117,7 +144,10 @@ cailun-skill/
 ├── skills/cailun/
 │   ├── SKILL.md                    # 造纸工作流:取料→选纸→造纸→交付→质检
 │   └── references/
-│       └── paper-templates.md      # 七种纸的完整HTML模板(铁律内置)
+│       ├── paper-templates.md      # 七种纸的完整HTML模板(铁律内置)
+│       └── luokuan.md              # 落款规范:配置·印章·七纸锚位
+├── tools/
+│   └── export-png.sh               # 一条命令把纸导成 PNG
 ├── assets/
 │   ├── samples/                    # 真实样纸(浏览器直接打开)
 │   └── *.png                       # 样纸截图

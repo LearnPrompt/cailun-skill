@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鲁班的五个动作</title>
+<style>
+  :root {
+    --paper: #f8f6f1;
+    --ink: #1c1c1c;
+    --ink-soft: #5a5650;
+    --cinnabar: #b4533a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 24px;
+  }
+  .card {
+    width: min(480px, 92vw); aspect-ratio: 3 / 4;
+    background: #fffdf8; border: 1px solid #e3ddd0;
+    padding: 48px 40px; display: flex; flex-direction: column;
+    box-shadow: 0 1px 3px rgba(28,28,28,0.08);
+  }
+  .kicker { color: var(--cinnabar); font-size: 0.85rem; letter-spacing: 0.2em; }
+  h1 { font-size: 1.7rem; line-height: 1.5; margin: 20px 0; }
+  .body { color: var(--ink-soft); font-size: 1rem; flex: 1; }
+  .body li { margin: 10px 0; list-style: none; padding-left: 1.2em; text-indent: -1.2em; }
+  .body li::before { content: "— "; color: var(--cinnabar); }
+  /* 落款:卡片右下角内,footer 上方右侧 */
+  .luokuan {
+    display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .luokuan .xiaozi {
+    font-size: 0.75em; color: #8a8a85; line-height: 1.6; text-align: right;
+  }
+  footer { font-size: 0.75rem; color: var(--ink-soft); border-top: 1px solid #e3ddd0; padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="kicker">SKILL 打磨方法论</div>
+  <h1>鲁班打磨一件工具,靠五个动作</h1>
+  <div class="body"><ul>
+    <li>验料:先挑战前提,朽木不可雕直说</li>
+    <li>访行:同行都看一遍,闭门造车出不了好工具</li>
+    <li>过尺:结构、实测、活体三把尺,绿色的CI会撒谎</li>
+    <li>慢刨:冻结基线,量不过就回刀</li>
+    <li>回炉:交活不是终点,下一轮从反馈进</li>
+  </ul></div>
+  <div class="luokuan">
+    <div class="xiaozi">卡尔的AI沃茨<br>公众号「卡尔的AI沃茨」 · 2026-06-12</div>
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="1" y="1" width="42" height="42" rx="2" fill="#b4533a"/>
+      <text x="13" y="19" text-anchor="middle" dominant-baseline="central"
+            font-family="Songti SC, STSong, serif" font-size="15" font-weight="700"
+            fill="#f8f6f1">沃</text>
+      <text x="31" y="33" text-anchor="middle" dominant-baseline="central"
+            font-family="Songti SC, STSong, serif" font-size="15" font-weight="700"
+            fill="#f8f6f1">茨</text>
+    </svg>
+  </div>
+  <footer>鲁班工坊 · 2026-06-12</footer>
+</div>
+</body>
+</html>

@@ -11,7 +11,7 @@
     {
       "name": "cailun",
       "description": "蔡伦 | Cailun — 对话造纸:把对话里的结论3秒排成一页纸。零依赖零外链零JS单文件HTML,断网双端可开。七种纸:章纸(长文)/方纸(3:4卡片)/对纸(双栏对比)/招纸(横版海报)/流纸(墨流引文)/据纸(收据待办)/签纸(传统色绫边书签)。字是真的(只抄录对话不编内容),版是定的(不给选择恐惧留余地)。",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": {
         "name": "LearnPrompt",
         "url": "https://github.com/LearnPrompt"
